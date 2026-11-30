@@ -1,0 +1,18 @@
+{
+  "name": "SlipKu — Kalkulator Take Home Pay",
+  "short_name": "SlipKu",
+  "description": "Simulasi Take Home Pay mandiri sesuai aturan PPh 21 TER & UU Cipta Kerja",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M156 128h140l60 60v196a24 24 0 0 1-24 24H156a24 24 0 0 1-24-24V152a24 24 0 0 1 24-24z' fill='%23ffffff'/%3E%3Cpath d='M296 128v60h60' fill='%2393c5fd'/%3E%3Crect x='172' y='224' width='120' height='20' rx='10' fill='%232563eb'/%3E%3Crect x='172' y='268' width='144' height='20' rx='10' fill='%23cbd5e1'/%3E%3Crect x='172' y='312' width='96' height='20' rx='10' fill='%2310b981'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
