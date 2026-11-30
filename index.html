@@ -10,14 +10,13 @@
     <meta name="apple-mobile-web-app-title" content="SlipKu">
     <title>SlipKu</title>
     <link rel="manifest" href="manifest.json">
-        <script>
-          if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
-          }
-        </script>
-    <!-- Ikon Aplikasi SVG (Muncul di Tab Browser & Home Screen Android) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M156 128h140l60 60v196a24 24 0 0 1-24 24H156a24 24 0 0 1-24-24V152a24 24 0 0 1 24-24z' fill='%23ffffff'/%3E%3Cpath d='M296 128v60h60' fill='%2393c5fd'/%3E%3Crect x='172' y='224' width='120' height='20' rx='10' fill='%232563eb'/%3E%3Crect x='172' y='268' width='144' height='20' rx='10' fill='%23cbd5e1'/%3E%3Crect x='172' y='312' width='96' height='20' rx='10' fill='%2310b981'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231d4ed8'/%3E%3Cpath d='M156 128h140l60 60v196a24 24 0 0 1-24 24H156a24 24 0 0 1-24-24V152a24 24 0 0 1 24-24z' fill='%23ffffff'/%3E%3Crect x='172' y='224' width='120' height='20' rx='10' fill='%232563eb'/%3E%3Crect x='172' y='268' width='144' height='20' rx='10' fill='%23cbd5e1'/%3E%3Crect x='172' y='312' width='96' height='20' rx='10' fill='%2310b981'/%3E%3C/svg%3E">
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+      }
+    </script>
 
     <style>
         :root {
@@ -29,12 +28,14 @@
             --primary: #2563eb;
             --primary-hover: #1d4ed8;
             --primary-soft: #eff6ff;
+            --amber-soft: #fffbeb;
+            --amber-border: #fde68a;
+            --amber-text: #92400e;
             --text-main: #0f172a;
             --text-secondary: #475569;
             --text-muted: #94a3b8;
             --border: #e2e8f0;
             --success: #059669;
-            --success-soft: #ecfdf5;
             --danger: #dc2626;
             --danger-soft: #fef2f2;
             --radius-lg: 20px;
@@ -191,6 +192,35 @@
             font-weight: 700;
         }
 
+        /* Segmented Control (Masa Pajak) */
+        .period-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--bg-app);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .period-btn {
+            border: none;
+            background: transparent;
+            padding: 10px 8px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .period-btn.active {
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        }
+
         /* Form Controls */
         .form-group {
             margin-bottom: 16px;
@@ -214,6 +244,13 @@
             font-size: 0.74rem;
             font-weight: 400;
             color: var(--text-muted);
+        }
+
+        .helper-text {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            line-height: 1.35;
         }
 
         .input-wrapper {
@@ -285,6 +322,38 @@
 
         .btn-clear-field.visible {
             display: flex;
+        }
+
+        /* December Section Box */
+        .december-box {
+            display: none;
+            background: var(--amber-soft);
+            border: 1px solid var(--amber-border);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-top: 16px;
+        }
+
+        .december-box.visible {
+            display: block;
+            animation: slideUp 0.25s ease;
+        }
+
+        .december-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--amber-text);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .december-desc {
+            font-size: 0.73rem;
+            color: #78350f;
+            margin: 0 0 12px 0;
+            line-height: 1.4;
         }
 
         .grid-2 {
@@ -364,7 +433,7 @@
 
         .thp-hero-sub {
             font-size: 0.75rem;
-            opacity: 0.85;
+            opacity: 0.88;
         }
 
         .slip-group {
@@ -563,22 +632,32 @@
                 🗑️ Clear All
             </button>
         </div>
-        <p class="header-sub">Hitung gaji bersih mandiri sesuai PP 35/2021 (Lembur) & PP 58/2023 (PPh 21 TER).</p>
+        <p class="header-sub">Hitung gaji bersih mandiri sesuai PP 35/2021 (Lembur) & PP 58/2023 (PPh 21).</p>
         <div class="privacy-pill">🔒 100% Privasi — Data hanya tersimpan di HP Anda</div>
     </header>
 
     <main class="content">
-        <!-- Card 1: Profil Pajak & Penghasilan Tetap -->
+        <!-- Card 1: Masa Pajak, Profil & Penghasilan -->
         <section class="card">
             <div class="card-title">
-                <span>1. Profil & Penghasilan Utama</span>
+                <span>1. Masa Pajak & Penghasilan</span>
                 <span class="badge-ter" id="terBadge">TER Kategori A</span>
+            </div>
+
+            <!-- Pemilih Masa Pajak -->
+            <div class="period-switch">
+                <button type="button" class="period-btn active" id="btnPeriodReg" onclick="setPeriodMode('jan-nov')">
+                    Jan – Nov (TER)
+                </button>
+                <button type="button" class="period-btn" id="btnPeriodDec" onclick="setPeriodMode('desember')">
+                    Desember (Tahunan)
+                </button>
             </div>
 
             <div class="form-group">
                 <label for="ptkp">
                     <span>Status Pajak (PTKP)</span>
-                    <span class="hint">Menentukan tarif TER</span>
+                    <span class="hint" id="ptkpHint">Menentukan tarif TER</span>
                 </label>
                 <select id="ptkp" onchange="updateTerBadge(); saveState();">
                     <option value="TK/0">TK/0 — Tidak Kawin, 0 Tanggungan</option>
@@ -606,13 +685,65 @@
 
             <div class="form-group">
                 <label for="allowance">
-                    <span>Variable Allowance</span>
-                    <span class="hint">Tunjangan tidak tetap</span>
+                    <span>Total Allowance</span>
+                    <span class="hint">(tunjangan/thr/bonusan)</span>
                 </label>
                 <div class="input-wrapper">
                     <span class="prefix">Rp</span>
                     <input type="text" id="allowance" class="has-prefix" inputmode="numeric" placeholder="0" oninput="handleCurrencyInput(this)">
                     <button type="button" class="btn-clear-field" id="clear-allowance" onclick="clearSingleField('allowance')">✕</button>
+                </div>
+                <div class="helper-text">
+                    Isi akumulasi seluruh tunjangan, THR, atau bonus yang diterima pada bulan ini.
+                </div>
+            </div>
+
+            <!-- Input Khusus Rekonsiliasi Desember (Pasal 17) -->
+            <div class="december-box" id="decemberBox">
+                <div class="december-title">📊 Data Kumulatif Jan – Nov (Khusus Desember)</div>
+                <p class="december-desc">
+                    Sesuai aturan DJP, PPh 21 Desember dihitung ulang setahun penuh (Pasal 17) dikurangi pajak Jan–Nov yang sudah dipotong.
+                </p>
+                <div class="form-group">
+                    <label for="ytdBruto" style="font-size:0.8rem;">
+                        <span>Total Bruto Pajak Jan–Nov</span>
+                        <span class="hint">Gapok+Allow+Lembur+4,54%</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <span class="prefix">Rp</span>
+                        <input type="text" id="ytdBruto" class="has-prefix" inputmode="numeric" placeholder="0" oninput="handleCurrencyInput(this)">
+                        <button type="button" class="btn-clear-field" id="clear-ytdBruto" onclick="clearSingleField('ytdBruto')">✕</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="ytdTax" style="font-size:0.8rem;">
+                        <span>Total PPh 21 Dipotong Jan–Nov</span>
+                        <span class="hint">Akumulasi pajak 11 bln</span>
+                    </label>
+                    <div class="input-wrapper">
+                        <span class="prefix">Rp</span>
+                        <input type="text" id="ytdTax" class="has-prefix" inputmode="numeric" placeholder="0" oninput="handleCurrencyInput(this)">
+                        <button type="button" class="btn-clear-field" id="clear-ytdTax" onclick="clearSingleField('ytdTax')">✕</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="monthsWorked" style="font-size:0.8rem;">
+                        <span>Jumlah Bulan Bekerja di Tahun Ini</span>
+                    </label>
+                    <select id="monthsWorked" onchange="saveState()" style="height:42px; font-size:0.9rem;">
+                        <option value="12">12 Bulan (Januari – Desember)</option>
+                        <option value="11">11 Bulan</option>
+                        <option value="10">10 Bulan</option>
+                        <option value="9">9 Bulan</option>
+                        <option value="8">8 Bulan</option>
+                        <option value="7">7 Bulan</option>
+                        <option value="6">6 Bulan</option>
+                        <option value="5">5 Bulan</option>
+                        <option value="4">4 Bulan</option>
+                        <option value="3">3 Bulan</option>
+                        <option value="2">2 Bulan</option>
+                        <option value="1">1 Bulan (Masuk Desember)</option>
+                    </select>
                 </div>
             </div>
         </section>
@@ -676,7 +807,10 @@
                     <span class="val-neutral" id="resGapok">Rp 0</span>
                 </div>
                 <div class="slip-row">
-                    <span class="slip-label">Variable Allowance</span>
+                    <span class="slip-label">
+                        Total Allowance
+                        <small>(tunjangan/thr/bonusan)</small>
+                    </span>
                     <span class="val-neutral" id="resAllowance">Rp 0</span>
                 </div>
                 <div class="slip-row">
@@ -699,8 +833,8 @@
                 </div>
                 <div class="slip-row">
                     <span class="slip-label">
-                        PPh 21 Bulanan (<span id="resTerLabel">TER A 0%</span>)
-                        <small>Sesuai kalkulator resmi DJP</small>
+                        <span id="resTaxTitle">PPh 21 Bulanan (TER A 0%)</span>
+                        <small id="resTaxSub">Sesuai kalkulator resmi DJP</small>
                     </span>
                     <span class="val-minus" id="resTax">- Rp 0</span>
                 </div>
@@ -764,6 +898,19 @@
         [Infinity, 34]
     ];
 
+    // Nilai PTKP Tahunan (UU HPP)
+    const PTKP_ANNUAL = {
+        'TK/0': 54000000,
+        'TK/1': 58500000,
+        'TK/2': 63000000,
+        'TK/3': 67500000,
+        'K/0':  58500000,
+        'K/1':  63000000,
+        'K/2':  67500000,
+        'K/3':  72000000
+    };
+
+    let periodMode = 'jan-nov';
     let lastSummaryText = "";
 
     function showToast(msg) {
@@ -771,6 +918,15 @@
         toast.innerText = msg;
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function setPeriodMode(mode) {
+        periodMode = mode;
+        document.getElementById('btnPeriodReg').classList.toggle('active', mode === 'jan-nov');
+        document.getElementById('btnPeriodDec').classList.toggle('active', mode === 'desember');
+        document.getElementById('decemberBox').classList.toggle('visible', mode === 'desember');
+        updateTerBadge();
+        saveState();
     }
 
     function handleCurrencyInput(input) {
@@ -799,10 +955,19 @@
 
     function updateTerBadge() {
         const ptkp = document.getElementById('ptkp').value;
-        let kat = 'A';
-        if (['TK/2', 'TK/3', 'K/1', 'K/2'].includes(ptkp)) kat = 'B';
-        else if (ptkp === 'K/3') kat = 'C';
-        document.getElementById('terBadge').innerText = `TER Kategori ${kat}`;
+        const badge = document.getElementById('terBadge');
+        const hint = document.getElementById('ptkpHint');
+
+        if (periodMode === 'desember') {
+            badge.innerText = `Pasal 17 (PTKP Rp ${(PTKP_ANNUAL[ptkp] / 1000000).toFixed(1).replace('.0', '')} Jt)`;
+            hint.innerText = 'Pengurang PKP tahunan';
+        } else {
+            let kat = 'A';
+            if (['TK/2', 'TK/3', 'K/1', 'K/2'].includes(ptkp)) kat = 'B';
+            else if (ptkp === 'K/3') kat = 'C';
+            badge.innerText = `TER Kategori ${kat}`;
+            hint.innerText = 'Menentukan tarif TER';
+        }
     }
 
     function calcWorkMultiplier(jam) {
@@ -839,7 +1004,8 @@
     }
 
     function fmtRp(num) {
-        return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+        const sign = num < 0 ? '-' : '';
+        return sign + 'Rp ' + Math.round(Math.abs(num)).toLocaleString('id-ID');
     }
 
     function getTerRate(brutoPajak, ptkp) {
@@ -859,6 +1025,31 @@
             }
         }
         return { kategori, rate: 34 };
+    }
+
+    // Tarif Progresif Pasal 17 UU HPP
+    function calcPasal17Tax(pkp) {
+        if (pkp <= 0) return 0;
+        // Pembulatan PKP ke bawah ke ribuan penuh sesuai aturan DJP
+        const roundedPkp = Math.floor(pkp / 1000) * 1000;
+        let tax = 0;
+        let rem = roundedPkp;
+
+        const brackets = [
+            [60000000, 0.05],
+            [190000000, 0.15],   // 60jt s.d 250jt
+            [250000000, 0.25],   // 250jt s.d 500jt
+            [4500000000, 0.30],  // 500jt s.d 5M
+            [Infinity, 0.35]     // > 5M
+        ];
+
+        for (let [limit, rate] of brackets) {
+            if (rem <= 0) break;
+            const taxable = Math.min(rem, limit);
+            tax += taxable * rate;
+            rem -= taxable;
+        }
+        return Math.round(tax);
     }
 
     function hitungTHP() {
@@ -883,45 +1074,111 @@
         const ratePerHour = gapok / 173;
         const otAmount = ratePerHour * totalMult;
 
-        // 2. BPJS Karyawan (4%)
+        // 2. BPJS Karyawan (4%: KS 1%, JHT 2%, JP 1%)
         const bpjsKaryawan = gapok * 0.04;
 
-        // 3. Pajak PPh 21 TER (Bruto Tunai + 4,54% Premi Perusahaan)
+        // 3. Bruto Tunai & Bruto Pajak Bulan Ini
         const brutoTunai = gapok + allowance + otAmount;
         const premiPerusahaan = gapok * 0.0454;
-        const brutoPajak = brutoTunai + premiPerusahaan;
+        const brutoPajakBulanIni = brutoTunai + premiPerusahaan;
 
-        const { kategori, rate } = getTerRate(brutoPajak, ptkp);
-        const pph21 = Math.round(brutoPajak * (rate / 100));
+        let pph21 = 0;
+        let subTitleText = "";
+        let taxTitleText = "";
+        let taxSubText = "";
+        let breakdownHTML = "";
+        let taxSummaryLine = "";
 
-        // 4. THP Akhir
+        if (periodMode === 'jan-nov') {
+            // Mode Bulanan TER
+            const { kategori, rate } = getTerRate(brutoPajakBulanIni, ptkp);
+            pph21 = Math.round(brutoPajakBulanIni * (rate / 100));
+
+            subTitleText = `Masa Jan–Nov • ${ptkp} • TER ${kategori} (${rate}%)`;
+            taxTitleText = `PPh 21 Bulanan (TER ${kategori} ${rate}%)`;
+            taxSubText = `Sesuai tarif efektif PP 58/2023`;
+            taxSummaryLine = `• Potongan PPh 21 (TER ${kategori} ${rate}%): -${fmtRp(pph21)}`;
+
+            breakdownHTML = `
+                • <strong>Bruto Tunai:</strong> ${fmtRp(brutoTunai)}<br>
+                • <strong>Premi Perusahaan (4,54% Gapok):</strong> ${fmtRp(premiPerusahaan)} <em>(BPJS Kes 4%, JKK 0,24%, JKM 0,30%)</em><br>
+                • <strong>Dasar Pengenaan Pajak (Bruto Pajak):</strong> ${fmtRp(brutoPajakBulanIni)}<br>
+                • <strong>Rumus Pajak:</strong> ${rate}% × ${fmtRp(brutoPajakBulanIni)} = <strong>${fmtRp(pph21)}</strong>
+            `;
+        } else {
+            // Mode Desember (Rekonsiliasi Tahunan Pasal 17)
+            const ytdBruto = parseNum('ytdBruto');
+            const ytdTax = parseNum('ytdTax');
+            const monthsWorked = parseInt(document.getElementById('monthsWorked').value, 10) || 12;
+
+            const totalBrutoSetahun = ytdBruto + brutoPajakBulanIni;
+            // Biaya jabatan 5% dari bruto setahun, maks Rp500.000 x jumlah bulan bekerja (maks Rp6.000.000)
+            const maxBiayaJabatan = 500000 * monthsWorked;
+            const biayaJabatan = Math.min(totalBrutoSetahun * 0.05, maxBiayaJabatan);
+            // Iuran pensiun & JHT yang dibayar karyawan (3% Gapok x bulan bekerja)
+            const iuranJhtJpSetahun = (gapok * 0.03) * monthsWorked;
+
+            const nettoSetahun = Math.max(0, totalBrutoSetahun - biayaJabatan - iuranJhtJpSetahun);
+            const ptkpSetahun = PTKP_ANNUAL[ptkp];
+            const pkpSetahun = Math.max(0, nettoSetahun - ptkpSetahun);
+            const pphSetahun = calcPasal17Tax(pkpSetahun);
+
+            pph21 = pphSetahun - ytdTax;
+
+            subTitleText = `Masa Desember • ${ptkp} • Rekonsiliasi Pasal 17`;
+            taxTitleText = pph21 >= 0 ? `PPh 21 Desember (Pasal 17)` : `Lebih Bayar PPh 21 Desember`;
+            taxSubText = `PPh Setahun (${fmtRp(pphSetahun)}) − Dipotong Jan–Nov`;
+            taxSummaryLine = pph21 >= 0
+                ? `• Potongan PPh 21 Desember (Pasal 17): -${fmtRp(pph21)}`
+                : `• Pengembalian Lebih Bayar PPh 21 Des: +${fmtRp(Math.abs(pph21))}`;
+
+            breakdownHTML = `
+                • <strong>Bruto Pajak Desember:</strong> ${fmtRp(brutoPajakBulanIni)}<br>
+                • <strong>Total Bruto Setahun (Jan–Des):</strong> ${fmtRp(totalBrutoSetahun)}<br>
+                • <strong>Biaya Jabatan (5%, maks ${fmtRp(maxBiayaJabatan)}):</strong> -${fmtRp(biayaJabatan)}<br>
+                • <strong>Iuran JHT & JP Karyawan (3% × ${monthsWorked} bln):</strong> -${fmtRp(iuranJhtJpSetahun)}<br>
+                • <strong>Penghasilan Netto Setahun:</strong> ${fmtRp(nettoSetahun)}<br>
+                • <strong>PTKP (${ptkp}):</strong> -${fmtRp(ptkpSetahun)}<br>
+                • <strong>Penghasilan Kena Pajak (PKP):</strong> ${fmtRp(pkpSetahun)}<br>
+                • <strong>Total PPh 21 Terutang Setahun (Pasal 17):</strong> <strong>${fmtRp(pphSetahun)}</strong><br>
+                • <strong>Dikurangi PPh 21 Dipotong Jan–Nov:</strong> -${fmtRp(ytdTax)}<br>
+                • <strong>PPh 21 Masa Desember:</strong> <strong>${fmtRp(pph21)}</strong>
+            `;
+        }
+
+        // 4. THP Akhir (jika pph21 negatif/lebih bayar di Desember, otomatis menambah THP)
         const thp = brutoTunai - bpjsKaryawan - pph21;
 
         // Render UI
         document.getElementById('resTHP').innerText = fmtRp(thp);
-        document.getElementById('resSubtitle').innerText = `Status ${ptkp} • Tarif TER ${kategori} (${rate}%)`;
+        document.getElementById('resSubtitle').innerText = subTitleText;
         document.getElementById('resGapok').innerText = fmtRp(gapok);
         document.getElementById('resAllowance').innerText = fmtRp(allowance);
         document.getElementById('resOtDetail').innerText = `${totalMult.toLocaleString('id-ID')} jam pengali × ${fmtRp(ratePerHour)}/jam`;
         document.getElementById('resOtAmount').innerText = '+ ' + fmtRp(otAmount);
         document.getElementById('resBpjs').innerText = '- ' + fmtRp(bpjsKaryawan);
-        document.getElementById('resTerLabel').innerText = `TER ${kategori} ${rate}%`;
-        document.getElementById('resTax').innerText = '- ' + fmtRp(pph21);
+        document.getElementById('resTaxTitle').innerText = taxTitleText;
+        document.getElementById('resTaxSub').innerText = taxSubText;
 
-        document.getElementById('taxBreakdown').innerHTML = `
-            • <strong>Bruto Tunai:</strong> ${fmtRp(brutoTunai)}<br>
-            • <strong>Premi Perusahaan (4,54% Gapok):</strong> ${fmtRp(premiPerusahaan)} <em>(BPJS Kes 4%, JKK 0,24%, JKM 0,30%)</em><br>
-            • <strong>Dasar Pengenaan Pajak (Bruto Pajak):</strong> ${fmtRp(brutoPajak)}<br>
-            • <strong>Rumus Pajak:</strong> ${rate}% × ${fmtRp(brutoPajak)} = <strong>${fmtRp(pph21)}</strong>
-        `;
+        const taxEl = document.getElementById('resTax');
+        if (pph21 >= 0) {
+            taxEl.className = 'val-minus';
+            taxEl.innerText = '- ' + fmtRp(pph21);
+        } else {
+            taxEl.className = 'val-plus';
+            taxEl.innerText = '+ ' + fmtRp(Math.abs(pph21));
+        }
+
+        document.getElementById('taxBreakdown').innerHTML = breakdownHTML;
 
         lastSummaryText = [
             `SLIPKU — RINGKASAN TAKE HOME PAY (${ptkp})`,
+            `• Masa Pajak: ${periodMode === 'jan-nov' ? 'Jan–Nov (TER)' : 'Desember (Tahunan)'}`,
             `• Gaji Pokok: ${fmtRp(gapok)}`,
-            `• Variable Allowance: ${fmtRp(allowance)}`,
+            `• Total Allowance (tunjangan/thr/bonusan): ${fmtRp(allowance)}`,
             `• Lembur (${totalMult} jam pengali): ${fmtRp(otAmount)}`,
             `• Potongan BPJS (4%): -${fmtRp(bpjsKaryawan)}`,
-            `• Potongan PPh 21 (TER ${kategori} ${rate}%): -${fmtRp(pph21)}`,
+            taxSummaryLine,
             `-----------------------------`,
             `TAKE HOME PAY BERSIH: ${fmtRp(thp)}`
         ].join('\n');
@@ -948,16 +1205,19 @@
     }
 
     function clearAll(notify = false) {
+        setPeriodMode('jan-nov');
         document.getElementById('ptkp').value = 'TK/0';
         document.getElementById('gapok').value = '';
         document.getElementById('allowance').value = '';
+        document.getElementById('ytdBruto').value = '';
+        document.getElementById('ytdTax').value = '';
+        document.getElementById('monthsWorked').value = '12';
         document.getElementById('otWorkHours').value = '';
         document.getElementById('otWorkDays').value = '';
         document.getElementById('otHolHours').value = '';
         document.getElementById('otHolDays').value = '';
 
-        toggleClearButton('gapok');
-        toggleClearButton('allowance');
+        ['gapok', 'allowance', 'ytdBruto', 'ytdTax'].forEach(toggleClearButton);
         updateTerBadge();
         updateLiveOvertime();
 
@@ -976,9 +1236,13 @@
 
     function saveState() {
         const state = {
+            periodMode: periodMode,
             ptkp: document.getElementById('ptkp').value,
             gapok: document.getElementById('gapok').value,
             allowance: document.getElementById('allowance').value,
+            ytdBruto: document.getElementById('ytdBruto').value,
+            ytdTax: document.getElementById('ytdTax').value,
+            monthsWorked: document.getElementById('monthsWorked').value,
             otWorkHours: document.getElementById('otWorkHours').value,
             otWorkDays: document.getElementById('otWorkDays').value,
             otHolHours: document.getElementById('otHolHours').value,
@@ -992,22 +1256,24 @@
         if (!saved) return;
         try {
             const state = JSON.parse(saved);
+            if (state.periodMode) setPeriodMode(state.periodMode);
             if (state.ptkp) document.getElementById('ptkp').value = state.ptkp;
             if (state.gapok) document.getElementById('gapok').value = state.gapok;
             if (state.allowance) document.getElementById('allowance').value = state.allowance;
+            if (state.ytdBruto) document.getElementById('ytdBruto').value = state.ytdBruto;
+            if (state.ytdTax) document.getElementById('ytdTax').value = state.ytdTax;
+            if (state.monthsWorked) document.getElementById('monthsWorked').value = state.monthsWorked;
             if (state.otWorkHours) document.getElementById('otWorkHours').value = state.otWorkHours;
             if (state.otWorkDays) document.getElementById('otWorkDays').value = state.otWorkDays;
             if (state.otHolHours) document.getElementById('otHolHours').value = state.otHolHours;
             if (state.otHolDays) document.getElementById('otHolDays').value = state.otHolDays;
 
-            toggleClearButton('gapok');
-            toggleClearButton('allowance');
+            ['gapok', 'allowance', 'ytdBruto', 'ytdTax'].forEach(toggleClearButton);
             updateTerBadge();
             updateLiveOvertime();
         } catch (e) {}
     }
 
-    // Inisialisasi saat aplikasi dibuka
     window.addEventListener('DOMContentLoaded', loadState);
 </script>
 
