@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SlipKu">
+    <title>SlipKu</title>
+    <!-- Ikon Aplikasi SVG (Muncul di Tab Browser & Home Screen Android) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M156 128h140l60 60v196a24 24 0 0 1-24 24H156a24 24 0 0 1-24-24V152a24 24 0 0 1 24-24z' fill='%23ffffff'/%3E%3Cpath d='M296 128v60h60' fill='%2393c5fd'/%3E%3Crect x='172' y='224' width='120' height='20' rx='10' fill='%232563eb'/%3E%3Crect x='172' y='268' width='144' height='20' rx='10' fill='%23cbd5e1'/%3E%3Crect x='172' y='312' width='96' height='20' rx='10' fill='%2310b981'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231d4ed8'/%3E%3Cpath d='M156 128h140l60 60v196a24 24 0 0 1-24 24H156a24 24 0 0 1-24-24V152a24 24 0 0 1 24-24z' fill='%23ffffff'/%3E%3Crect x='172' y='224' width='120' height='20' rx='10' fill='%232563eb'/%3E%3Crect x='172' y='268' width='144' height='20' rx='10' fill='%23cbd5e1'/%3E%3Crect x='172' y='312' width='96' height='20' rx='10' fill='%2310b981'/%3E%3C/svg%3E">
+
+    <style>
+        :root {
+            --bg-app: #f1f5f9;
+            --surface: #ffffff;
+            --surface-subtle: #f8fafc;
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --success: #059669;
+            --success-soft: #ecfdf5;
+            --danger: #dc2626;
+            --danger-soft: #fef2f2;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0 0 96px 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 500px;
+            background: var(--bg-app);
+        }
+
+        /* Header Section */
+        .app-header {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: #ffffff;
+            padding: 24px 20px 28px;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            border: 1px solid rgba(147, 197, 253, 0.4);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            font-size: 0.7rem;
+            color: #93c5fd;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-header-clear {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #f8fafc;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+        }
+
+        .btn-header-clear:active {
+            background: rgba(239, 68, 68, 0.25);
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+
+        .header-sub {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            margin: 6px 0 0;
+            line-height: 1.4;
+        }
+
+        .privacy-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            color: #6ee7b7;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 99px;
+            margin-top: 12px;
+        }
+
+        /* Main Content */
+        .content {
+            padding: 16px;
+            margin-top: -12px;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 16px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .card-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            margin: 0 0 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge-ter {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .hint {
+            font-size: 0.74rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .prefix {
+            position: absolute;
+            left: 14px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            height: 48px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: var(--surface-subtle);
+            transition: all 0.2s ease;
+            appearance: none;
+        }
+
+        input.has-prefix {
+            padding: 0 38px 0 42px;
+        }
+
+        input.no-prefix {
+            padding: 0 14px;
+        }
+
+        select {
+            padding: 0 38px 0 14px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .btn-clear-field {
+            position: absolute;
+            right: 10px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 0.75rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .btn-clear-field.visible {
+            display: flex;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .ot-box {
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .ot-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .ot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .ot-live-badge {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--primary-soft);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        /* Result Section */
+        .result-card {
+            display: none;
+            animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1.5px solid #bfdbfe;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .thp-hero {
+            background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .thp-hero-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        .thp-hero-amount {
+            font-size: 1.9rem;
+            font-weight: 800;
+            margin: 6px 0 4px;
+            letter-spacing: -0.02em;
+        }
+
+        .thp-hero-sub {
+            font-size: 0.75rem;
+            opacity: 0.85;
+        }
+
+        .slip-group {
+            margin-bottom: 14px;
+        }
+
+        .slip-group-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            letter-spacing: 0.04em;
+        }
+
+        .slip-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 0.88rem;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .slip-row:last-child {
+            border-bottom: none;
+        }
+
+        .slip-label {
+            color: var(--text-secondary);
+        }
+
+        .slip-label small {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .val-neutral { font-weight: 600; color: var(--text-main); }
+        .val-plus { font-weight: 700; color: var(--success); }
+        .val-minus { font-weight: 700; color: var(--danger); }
+
+        .accordion-toggle {
+            width: 100%;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .tax-breakdown {
+            display: none;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+            padding: 12px 14px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .tax-breakdown.open {
+            display: block;
+        }
+
+        .btn-copy {
+            width: 100%;
+            margin-top: 14px;
+            padding: 11px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /* Sticky Bottom Bar */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .bottom-bar-inner {
+            width: 100%;
+            max-width: 500px;
+            display: grid;
+            grid-template-columns: 1fr 2.4fr;
+            gap: 10px;
+        }
+
+        .btn-reset {
+            height: 48px;
+            background: var(--danger-soft);
+            color: var(--danger);
+            border: 1.5px solid #fecaca;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-reset:active {
+            background: #fee2e2;
+            transform: scale(0.98);
+        }
+
+        .btn-calc {
+            height: 48px;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+            transition: all 0.15s;
+        }
+
+        .btn-calc:active {
+            background: var(--primary-hover);
+            transform: scale(0.98);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--navy);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 99px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<div class="toast" id="toast">Notifikasi</div>
+
+<div class="app-shell">
+    <header class="app-header">
+        <div class="header-top">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="8" y1="13" x2="16" y2="13"></line>
+                        <line x1="8" y1="17" x2="13" y2="17"></line>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>SlipKu</h1>
+                    <span>Kalkulator Take Home Pay</span>
+                </div>
+            </div>
+            <button type="button" class="btn-header-clear" onclick="clearAll(true)">
+                🗑️ Clear All
+            </button>
+        </div>
+        <p class="header-sub">Hitung gaji bersih mandiri sesuai PP 35/2021 (Lembur) & PP 58/2023 (PPh 21 TER).</p>
+        <div class="privacy-pill">🔒 100% Privasi — Data hanya tersimpan di HP Anda</div>
+    </header>
+
+    <main class="content">
+        <!-- Card 1: Profil Pajak & Penghasilan Tetap -->
+        <section class="card">
+            <div class="card-title">
+                <span>1. Profil & Penghasilan Utama</span>
+                <span class="badge-ter" id="terBadge">TER Kategori A</span>
+            </div>
+
+            <div class="form-group">
+                <label for="ptkp">
+                    <span>Status Pajak (PTKP)</span>
+                    <span class="hint">Menentukan tarif TER</span>
+                </label>
+                <select id="ptkp" onchange="updateTerBadge(); saveState();">
+                    <option value="TK/0">TK/0 — Tidak Kawin, 0 Tanggungan</option>
+                    <option value="TK/1">TK/1 — Tidak Kawin, 1 Tanggungan</option>
+                    <option value="K/0">K/0 — Kawin, 0 Tanggungan</option>
+                    <option value="TK/2">TK/2 — Tidak Kawin, 2 Tanggungan</option>
+                    <option value="TK/3">TK/3 — Tidak Kawin, 3 Tanggungan</option>
+                    <option value="K/1">K/1 — Kawin, 1 Tanggungan</option>
+                    <option value="K/2">K/2 — Kawin, 2 Tanggungan</option>
+                    <option value="K/3">K/3 — Kawin, 3 Tanggungan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="gapok">
+                    <span>Gaji Pokok (Gapok)</span>
+                    <span class="hint">Dasar lembur & BPJS 4%</span>
+                </label>
+                <div class="input-wrapper">
+                    <span class="prefix">Rp</span>
+                    <input type="text" id="gapok" class="has-prefix" inputmode="numeric" placeholder="0" oninput="handleCurrencyInput(this)">
+                    <button type="button" class="btn-clear-field" id="clear-gapok" onclick="clearSingleField('gapok')">✕</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="allowance">
+                    <span>Variable Allowance</span>
+                    <span class="hint">Tunjangan tidak tetap</span>
+                </label>
+                <div class="input-wrapper">
+                    <span class="prefix">Rp</span>
+                    <input type="text" id="allowance" class="has-prefix" inputmode="numeric" placeholder="0" oninput="handleCurrencyInput(this)">
+                    <button type="button" class="btn-clear-field" id="clear-allowance" onclick="clearSingleField('allowance')">✕</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card 2: Rincian Lembur -->
+        <section class="card">
+            <div class="card-title">
+                <span>2. Rincian Jam Lembur</span>
+                <span class="badge-ter" id="totalOtMultBadge">Total: 0 Jam Pengali</span>
+            </div>
+
+            <!-- Lembur Hari Kerja -->
+            <div class="ot-box">
+                <div class="ot-header">
+                    <span>📅 Hari Kerja Biasa</span>
+                    <span class="ot-live-badge" id="badgeWorkMult">0 jam pengali</span>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label for="otWorkHours" style="font-size:0.76rem; color:var(--text-secondary);">Jam / Hari</label>
+                        <input type="number" id="otWorkHours" class="no-prefix" inputmode="decimal" placeholder="0" min="0" step="0.5" oninput="updateLiveOvertime(); saveState();">
+                    </div>
+                    <div>
+                        <label for="otWorkDays" style="font-size:0.76rem; color:var(--text-secondary);">Jumlah Hari</label>
+                        <input type="number" id="otWorkDays" class="no-prefix" inputmode="numeric" placeholder="0" min="0" oninput="updateLiveOvertime(); saveState();">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lembur Hari Libur -->
+            <div class="ot-box">
+                <div class="ot-header">
+                    <span>🗓️ Tanggal Merah / Hari Libur</span>
+                    <span class="ot-live-badge" id="badgeHolMult">0 jam pengali</span>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label for="otHolHours" style="font-size:0.76rem; color:var(--text-secondary);">Jam / Hari</label>
+                        <input type="number" id="otHolHours" class="no-prefix" inputmode="decimal" placeholder="0" min="0" step="0.5" oninput="updateLiveOvertime(); saveState();">
+                    </div>
+                    <div>
+                        <label for="otHolDays" style="font-size:0.76rem; color:var(--text-secondary);">Jumlah Hari</label>
+                        <input type="number" id="otHolDays" class="no-prefix" inputmode="numeric" placeholder="0" min="0" oninput="updateLiveOvertime(); saveState();">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card 3: Hasil Perhitungan -->
+        <section class="card result-card" id="resultCard">
+            <div class="thp-hero">
+                <div class="thp-hero-label">Take Home Pay (Gaji Bersih)</div>
+                <div class="thp-hero-amount" id="resTHP">Rp 0</div>
+                <div class="thp-hero-sub" id="resSubtitle">Status TK/0 • Tarif TER 0%</div>
+            </div>
+
+            <div class="slip-group">
+                <div class="slip-group-title">Pendapatan (Bruto Tunai)</div>
+                <div class="slip-row">
+                    <span class="slip-label">Gaji Pokok</span>
+                    <span class="val-neutral" id="resGapok">Rp 0</span>
+                </div>
+                <div class="slip-row">
+                    <span class="slip-label">Variable Allowance</span>
+                    <span class="val-neutral" id="resAllowance">Rp 0</span>
+                </div>
+                <div class="slip-row">
+                    <span class="slip-label">
+                        Uang Lembur
+                        <small id="resOtDetail">0 jam pengali × Rp 0/jam</small>
+                    </span>
+                    <span class="val-plus" id="resOtAmount">+ Rp 0</span>
+                </div>
+            </div>
+
+            <div class="slip-group">
+                <div class="slip-group-title">Potongan Wajib</div>
+                <div class="slip-row">
+                    <span class="slip-label">
+                        BPJS Karyawan (4%)
+                        <small>Kes 1% + JHT 2% + JP 1% dari Gapok</small>
+                    </span>
+                    <span class="val-minus" id="resBpjs">- Rp 0</span>
+                </div>
+                <div class="slip-row">
+                    <span class="slip-label">
+                        PPh 21 Bulanan (<span id="resTerLabel">TER A 0%</span>)
+                        <small>Sesuai kalkulator resmi DJP</small>
+                    </span>
+                    <span class="val-minus" id="resTax">- Rp 0</span>
+                </div>
+            </div>
+
+            <button type="button" class="accordion-toggle" onclick="toggleBreakdown()">
+                <span>🔍 Lihat Rincian Dasar Pengenaan Pajak (DJP)</span>
+                <span id="accArrow">▼</span>
+            </button>
+            <div class="tax-breakdown" id="taxBreakdown"></div>
+
+            <button type="button" class="btn-copy" onclick="copySummary()">
+                📋 Salin Ringkasan SlipKu
+            </button>
+        </section>
+    </main>
+</div>
+
+<!-- Sticky Bottom Action Bar -->
+<div class="bottom-bar">
+    <div class="bottom-bar-inner">
+        <button type="button" class="btn-reset" onclick="clearAll(true)">Clear All</button>
+        <button type="button" class="btn-calc" onclick="hitungTHP()">Hitung THP</button>
+    </div>
+</div>
+
+<script>
+    // Matriks Tarif Efektif Rata-Rata (TER) PP No. 58 Tahun 2023
+    const TER_A = [
+        [5400000, 0], [5650000, 0.25], [5950000, 0.5], [6300000, 0.75], [6750000, 1],
+        [7500000, 1.25], [8550000, 1.5], [9650000, 1.75], [10050000, 2], [10350000, 2.25],
+        [10700000, 2.5], [11050000, 3], [11600000, 3.5], [12500000, 4], [13750000, 5],
+        [15100000, 6], [16950000, 7], [19750000, 8], [24150000, 9], [26450000, 10],
+        [28000000, 11], [30050000, 12], [32400000, 13], [35400000, 14], [39100000, 15],
+        [43850000, 16], [47800000, 17], [51400000, 18], [56300000, 19], [62200000, 20],
+        [68600000, 21], [77500000, 22], [89000000, 23], [103000000, 24], [125000000, 25],
+        [157000000, 26], [206000000, 27], [337000000, 28], [454000000, 29], [550000000, 30],
+        [695000000, 31], [910000000, 32], [1400000000, 33], [Infinity, 34]
+    ];
+
+    const TER_B = [
+        [6200000, 0], [6500000, 0.25], [6850000, 0.5], [7300000, 0.75], [9200000, 1],
+        [10750000, 1.5], [11250000, 2], [11600000, 2.5], [12600000, 3], [13600000, 4],
+        [14950000, 5], [16400000, 6], [18450000, 7], [21850000, 8], [26000000, 9],
+        [27700000, 10], [29350000, 11], [31450000, 12], [33950000, 13], [37100000, 14],
+        [41100000, 15], [45800000, 16], [49500000, 17], [53800000, 18], [58500000, 19],
+        [64000000, 20], [71000000, 21], [80000000, 22], [93000000, 23], [109000000, 24],
+        [129000000, 25], [163000000, 26], [211000000, 27], [374000000, 28], [459000000, 29],
+        [555000000, 30], [704000000, 31], [957000000, 32], [1405000000, 33], [Infinity, 34]
+    ];
+
+    const TER_C = [
+        [6600000, 0], [6950000, 0.25], [7350000, 0.5], [7800000, 0.75], [8850000, 1],
+        [9800000, 1.25], [10950000, 1.5], [11200000, 1.75], [12050000, 2], [12950000, 3],
+        [14150000, 4], [15550000, 5], [17050000, 6], [19500000, 7], [22700000, 8],
+        [26600000, 9], [28100000, 10], [30100000, 11], [32600000, 12], [35400000, 13],
+        [38900000, 14], [43000000, 15], [47400000, 16], [51200000, 17], [55800000, 18],
+        [60400000, 19], [66700000, 20], [74500000, 21], [83200000, 22], [95600000, 23],
+        [110000000, 24], [134000000, 25], [169000000, 26], [221000000, 27], [390000000, 28],
+        [463000000, 29], [561000000, 30], [709000000, 31], [965000000, 32], [1419000000, 33],
+        [Infinity, 34]
+    ];
+
+    let lastSummaryText = "";
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.innerText = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function handleCurrencyInput(input) {
+        let raw = input.value.replace(/\D/g, '');
+        input.value = raw ? parseInt(raw, 10).toLocaleString('id-ID') : '';
+        toggleClearButton(input.id);
+        saveState();
+    }
+
+    function toggleClearButton(id) {
+        const input = document.getElementById(id);
+        const btn = document.getElementById('clear-' + id);
+        if (btn) {
+            if (input.value.length > 0) btn.classList.add('visible');
+            else btn.classList.remove('visible');
+        }
+    }
+
+    function clearSingleField(id) {
+        const input = document.getElementById(id);
+        input.value = '';
+        toggleClearButton(id);
+        input.focus();
+        saveState();
+    }
+
+    function updateTerBadge() {
+        const ptkp = document.getElementById('ptkp').value;
+        let kat = 'A';
+        if (['TK/2', 'TK/3', 'K/1', 'K/2'].includes(ptkp)) kat = 'B';
+        else if (ptkp === 'K/3') kat = 'C';
+        document.getElementById('terBadge').innerText = `TER Kategori ${kat}`;
+    }
+
+    function calcWorkMultiplier(jam) {
+        if (jam <= 0) return 0;
+        if (jam <= 1) return jam * 1.5;
+        return 1.5 + (jam - 1) * 2;
+    }
+
+    function calcHolidayMultiplier(jam) {
+        if (jam <= 0) return 0;
+        if (jam <= 8) return jam * 2;
+        if (jam <= 9) return (8 * 2) + ((jam - 8) * 3);
+        return (8 * 2) + (1 * 3) + ((jam - 9) * 4);
+    }
+
+    function updateLiveOvertime() {
+        const wH = parseFloat(document.getElementById('otWorkHours').value) || 0;
+        const wD = parseFloat(document.getElementById('otWorkDays').value) || 0;
+        const hH = parseFloat(document.getElementById('otHolHours').value) || 0;
+        const hD = parseFloat(document.getElementById('otHolDays').value) || 0;
+
+        const multW = calcWorkMultiplier(wH) * wD;
+        const multH = calcHolidayMultiplier(hH) * hD;
+        const total = multW + multH;
+
+        document.getElementById('badgeWorkMult').innerText = `${multW.toLocaleString('id-ID')} jam pengali`;
+        document.getElementById('badgeHolMult').innerText = `${multH.toLocaleString('id-ID')} jam pengali`;
+        document.getElementById('totalOtMultBadge').innerText = `Total: ${total.toLocaleString('id-ID')} Jam Pengali`;
+    }
+
+    function parseNum(id) {
+        const val = document.getElementById(id).value.replace(/\./g, '').replace(/,/g, '.');
+        return parseFloat(val) || 0;
+    }
+
+    function fmtRp(num) {
+        return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function getTerRate(brutoPajak, ptkp) {
+        let kategori = 'A';
+        let table = TER_A;
+        if (['TK/2', 'TK/3', 'K/1', 'K/2'].includes(ptkp)) {
+            kategori = 'B';
+            table = TER_B;
+        } else if (ptkp === 'K/3') {
+            kategori = 'C';
+            table = TER_C;
+        }
+
+        for (let i = 0; i < table.length; i++) {
+            if (brutoPajak <= table[i][0]) {
+                return { kategori, rate: table[i][1] };
+            }
+        }
+        return { kategori, rate: 34 };
+    }
+
+    function hitungTHP() {
+        const ptkp = document.getElementById('ptkp').value;
+        const gapok = parseNum('gapok');
+        const allowance = parseNum('allowance');
+        const wH = parseFloat(document.getElementById('otWorkHours').value) || 0;
+        const wD = parseFloat(document.getElementById('otWorkDays').value) || 0;
+        const hH = parseFloat(document.getElementById('otHolHours').value) || 0;
+        const hD = parseFloat(document.getElementById('otHolDays').value) || 0;
+
+        if (gapok <= 0) {
+            showToast("⚠️ Isi nominal Gaji Pokok terlebih dahulu");
+            document.getElementById('gapok').focus();
+            return;
+        }
+
+        // 1. Lembur
+        const multW = calcWorkMultiplier(wH) * wD;
+        const multH = calcHolidayMultiplier(hH) * hD;
+        const totalMult = multW + multH;
+        const ratePerHour = gapok / 173;
+        const otAmount = ratePerHour * totalMult;
+
+        // 2. BPJS Karyawan (4%)
+        const bpjsKaryawan = gapok * 0.04;
+
+        // 3. Pajak PPh 21 TER (Bruto Tunai + 4,54% Premi Perusahaan)
+        const brutoTunai = gapok + allowance + otAmount;
+        const premiPerusahaan = gapok * 0.0454;
+        const brutoPajak = brutoTunai + premiPerusahaan;
+
+        const { kategori, rate } = getTerRate(brutoPajak, ptkp);
+        const pph21 = Math.round(brutoPajak * (rate / 100));
+
+        // 4. THP Akhir
+        const thp = brutoTunai - bpjsKaryawan - pph21;
+
+        // Render UI
+        document.getElementById('resTHP').innerText = fmtRp(thp);
+        document.getElementById('resSubtitle').innerText = `Status ${ptkp} • Tarif TER ${kategori} (${rate}%)`;
+        document.getElementById('resGapok').innerText = fmtRp(gapok);
+        document.getElementById('resAllowance').innerText = fmtRp(allowance);
+        document.getElementById('resOtDetail').innerText = `${totalMult.toLocaleString('id-ID')} jam pengali × ${fmtRp(ratePerHour)}/jam`;
+        document.getElementById('resOtAmount').innerText = '+ ' + fmtRp(otAmount);
+        document.getElementById('resBpjs').innerText = '- ' + fmtRp(bpjsKaryawan);
+        document.getElementById('resTerLabel').innerText = `TER ${kategori} ${rate}%`;
+        document.getElementById('resTax').innerText = '- ' + fmtRp(pph21);
+
+        document.getElementById('taxBreakdown').innerHTML = `
+            • <strong>Bruto Tunai:</strong> ${fmtRp(brutoTunai)}<br>
+            • <strong>Premi Perusahaan (4,54% Gapok):</strong> ${fmtRp(premiPerusahaan)} <em>(BPJS Kes 4%, JKK 0,24%, JKM 0,30%)</em><br>
+            • <strong>Dasar Pengenaan Pajak (Bruto Pajak):</strong> ${fmtRp(brutoPajak)}<br>
+            • <strong>Rumus Pajak:</strong> ${rate}% × ${fmtRp(brutoPajak)} = <strong>${fmtRp(pph21)}</strong>
+        `;
+
+        lastSummaryText = [
+            `SLIPKU — RINGKASAN TAKE HOME PAY (${ptkp})`,
+            `• Gaji Pokok: ${fmtRp(gapok)}`,
+            `• Variable Allowance: ${fmtRp(allowance)}`,
+            `• Lembur (${totalMult} jam pengali): ${fmtRp(otAmount)}`,
+            `• Potongan BPJS (4%): -${fmtRp(bpjsKaryawan)}`,
+            `• Potongan PPh 21 (TER ${kategori} ${rate}%): -${fmtRp(pph21)}`,
+            `-----------------------------`,
+            `TAKE HOME PAY BERSIH: ${fmtRp(thp)}`
+        ].join('\n');
+
+        const resCard = document.getElementById('resultCard');
+        resCard.style.display = 'block';
+        resCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleBreakdown() {
+        const box = document.getElementById('taxBreakdown');
+        const arrow = document.getElementById('accArrow');
+        box.classList.toggle('open');
+        arrow.innerText = box.classList.contains('open') ? '▲' : '▼';
+    }
+
+    function copySummary() {
+        if (!lastSummaryText) return;
+        navigator.clipboard.writeText(lastSummaryText).then(() => {
+            showToast("✅ Rincian SlipKu berhasil disalin!");
+        }).catch(() => {
+            showToast("⚠️ Gagal menyalin teks");
+        });
+    }
+
+    function clearAll(notify = false) {
+        document.getElementById('ptkp').value = 'TK/0';
+        document.getElementById('gapok').value = '';
+        document.getElementById('allowance').value = '';
+        document.getElementById('otWorkHours').value = '';
+        document.getElementById('otWorkDays').value = '';
+        document.getElementById('otHolHours').value = '';
+        document.getElementById('otHolDays').value = '';
+
+        toggleClearButton('gapok');
+        toggleClearButton('allowance');
+        updateTerBadge();
+        updateLiveOvertime();
+
+        document.getElementById('resultCard').style.display = 'none';
+        document.getElementById('taxBreakdown').classList.remove('open');
+        document.getElementById('accArrow').innerText = '▼';
+        lastSummaryText = "";
+
+        localStorage.removeItem('slipkuState');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (notify) {
+            showToast("🧹 Semua kolom & hasil telah dibersihkan");
+        }
+    }
+
+    function saveState() {
+        const state = {
+            ptkp: document.getElementById('ptkp').value,
+            gapok: document.getElementById('gapok').value,
+            allowance: document.getElementById('allowance').value,
+            otWorkHours: document.getElementById('otWorkHours').value,
+            otWorkDays: document.getElementById('otWorkDays').value,
+            otHolHours: document.getElementById('otHolHours').value,
+            otHolDays: document.getElementById('otHolDays').value
+        };
+        localStorage.setItem('slipkuState', JSON.stringify(state));
+    }
+
+    function loadState() {
+        const saved = localStorage.getItem('slipkuState');
+        if (!saved) return;
+        try {
+            const state = JSON.parse(saved);
+            if (state.ptkp) document.getElementById('ptkp').value = state.ptkp;
+            if (state.gapok) document.getElementById('gapok').value = state.gapok;
+            if (state.allowance) document.getElementById('allowance').value = state.allowance;
+            if (state.otWorkHours) document.getElementById('otWorkHours').value = state.otWorkHours;
+            if (state.otWorkDays) document.getElementById('otWorkDays').value = state.otWorkDays;
+            if (state.otHolHours) document.getElementById('otHolHours').value = state.otHolHours;
+            if (state.otHolDays) document.getElementById('otHolDays').value = state.otHolDays;
+
+            toggleClearButton('gapok');
+            toggleClearButton('allowance');
+            updateTerBadge();
+            updateLiveOvertime();
+        } catch (e) {}
+    }
+
+    // Inisialisasi saat aplikasi dibuka
+    window.addEventListener('DOMContentLoaded', loadState);
+</script>
+
+</body>
+</html>
